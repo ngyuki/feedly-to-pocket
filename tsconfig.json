@@ -1,8 +1,8 @@
 {
     "extends": "@tsconfig/node22/tsconfig.json",
     "compilerOptions": {
-        "outDir": "./dist",
-        "noEmit": false,
+        "types": ["node"],
+        "noEmit": true
     },
     "include": [
         "src/**/*.ts"
