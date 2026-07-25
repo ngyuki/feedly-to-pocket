@@ -1,5 +1,5 @@
-function env(name: string): string {
-    const val = process.env[name];
+function env(name: string, value?: string): string {
+    const val = process.env[name] ?? value;
     if (!val) {
         throw new Error(`Must be set ${name}`);
     }
@@ -16,4 +16,5 @@ export const config = {
     feedly_client_secret: env('FEEDLY_CLIENT_SECRET'),
     raindrop_client_id: env('RAINDROP_CLIENT_ID'),
     raindrop_client_secret: env('RAINDROP_CLIENT_SECRET'),
+    store_mode: env('STORE_MODE', 'ssm')
 } as const;

@@ -47,9 +47,15 @@ npx tsx src/run.ts
 ```sh
 npm ci
 npm run build
+
 terraform -chdir=terraform init
 terraform -chdir=terraform plan
 terraform -chdir=terraform apply
+
+# ssm モードで OAuth 認証を通す
+STORE_MODE=ssm npx tsx src/server.ts
+open http://localhost:8080/
+STORE_MODE=ssm npx tsx src/run.ts
 
 aws lambda invoke --function-name feedly-to-raindrop --log-type Tail --query 'LogResult' --output text /dev/stderr | base64 -d
 ```

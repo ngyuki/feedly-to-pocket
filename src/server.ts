@@ -30,10 +30,10 @@ async function handler(req: http.IncomingMessage): Promise<boolean> {
     }
     if (pathname === '/raindrop') {
         const token = await raindrop.authorization(get_raindrop_redirect_uri(req), code);
-        await store.save_raindrop_access_token_to_file(token);
+        await store.save_raindrop_access_token(token);
     } else {
         const token = await feedly.authorization(get_feedly_redirect_uri(req), code);
-        await store.save_access_token_to_file(token);
+        await store.save_access_token(token);
     }
     return true;
 }
