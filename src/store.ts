@@ -47,7 +47,7 @@ async function load(name: string): Promise<unknown> {
 export async function save_access_token(token: FeedlyToken) {
     const data: StoredToken = {
         token: token,
-        expires_at: new Date().getTime() + token.expires_in / 2,
+        expires_at: new Date().getTime() + token.expires_in * 1000 / 2,
     };
     await save(config.ssm_parameter_feedly, data);
 }
