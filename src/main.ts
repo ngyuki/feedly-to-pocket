@@ -7,7 +7,7 @@ export async function handler() {
     let { token, expired } = await store.load_access_token();
     if (expired) {
         token = await feedly.refresh_access_token(token)
-        store.save_access_token(token);
+        await store.save_access_token(token);
         console.log(`refresh access token`);
     }
 
@@ -20,7 +20,7 @@ export async function handler() {
         let { token: raindropToken, expired: raindropExpired } = await store.load_raindrop_access_token();
         if (raindropExpired) {
             raindropToken = await raindrop.refresh_access_token(raindropToken);
-            store.save_raindrop_access_token(raindropToken);
+            await store.save_raindrop_access_token(raindropToken);
             console.log(`refresh raindrop access token`);
         }
         for (const item of items) {

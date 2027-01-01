@@ -67,7 +67,7 @@ export async function save_raindrop_access_token(token: RaindropToken) {
 }
 
 export async function load_raindrop_access_token() {
-    const data = await load(config.ssm_parameter_raindrop) as StoredToken;
+    const data = await load(config.ssm_parameter_raindrop) as StoredRaindropToken;
     let expired = new Date().getTime() > data.expires_at;
     return { token: data.token, expired };
 }
