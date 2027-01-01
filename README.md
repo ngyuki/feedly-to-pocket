@@ -45,19 +45,26 @@ npx tsx src/run.ts
 ## デプロイ
 
 ```sh
-npm ci
-npm run build
+# 差分の確認だけ
+make plan
 
-terraform -chdir=terraform init
-terraform -chdir=terraform plan
-terraform -chdir=terraform apply
+# ビルドしてデプロイ（差分を確認して yes を入力すると適用される）
+make deploy
+```
 
-# ssm モードで OAuth 認証を通す
+初回は ssm モードで OAuth 認証を通します。
+
+```sh
 STORE_MODE=ssm npx tsx src/server.ts
 open http://localhost:8080/
 STORE_MODE=ssm npx tsx src/run.ts
+```
 
-aws lambda invoke --function-name feedly-to-raindrop --log-type Tail --query 'LogResult' --output text /dev/stderr | base64 -d
+動作確認。`make invoke` は本番の Lambda を実行するため、保存済みの記事があれば実際に転送されます。
+
+```sh
+make invoke
+make logs
 ```
 
 ## 動作概要
